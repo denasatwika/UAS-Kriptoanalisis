@@ -489,10 +489,10 @@ dan kunci privat untuk dekripsi.
 │        │                                                │
 │        ▼                                                │
 │   Pilih e : GCD(e, φ(n)) = 1                            │
-│   Hitung d : e × d ≡ 1 (mod φ(n))                      │
+│   Hitung d : e × d ≡ 1 (mod φ(n))                       │
 │        │                                                │
-│        ├──────────────────┐                              │
-│        ▼                  ▼                              │
+│        ├──────────────────┐                             │
+│        ▼                  ▼                             │
 │   Kunci Publik       Kunci Privat                       │
 │     (e, n)             (d, n)                           │
 └────────┬──────────────────┬─────────────────────────────┘
