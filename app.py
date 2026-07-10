@@ -286,7 +286,7 @@ with tab_encrypt:
             plaintext_input = uploaded_file.read().decode("utf-8")
             st.text_area("Isi file:", value=plaintext_input, height=100, disabled=True)
 
-    if plaintext_input and st.button("🔒 Jalankan Enkripsi & Dekripsi", type="primary", use_container_width=True):
+    if plaintext_input and st.button("🔒 Jalankan Enkripsi & Dekripsi", type="primary", width='stretch'):
         try:
             # --- Enkripsi ---
             st.markdown("---")
@@ -307,8 +307,9 @@ with tab_encrypt:
                     "ASCII (m)": ascii_val,
                     f"m^{keys['e']} mod {keys['n']}": f"{ascii_val}^{keys['e']} mod {keys['n']}",
                     "Ciphertext (c)": cipher_val,
+                    "Ciphertext HEX (c)": hex(cipher_val),
                 })
-            st.dataframe(detail_data, use_container_width=True, hide_index=True)
+            st.dataframe(detail_data, width='stretch', hide_index=True)
 
             if len(plaintext_input) > 30:
                 st.caption(f"... ditampilkan 30 dari {len(plaintext_input)} karakter")
@@ -316,6 +317,10 @@ with tab_encrypt:
             st.markdown("**Ciphertext (seluruh angka):**")
             cipher_str = ", ".join(map(str, ciphertext))
             st.code(cipher_str, language=None)
+
+            st.markdown("**Ciphertext HEX:**")
+            cipher_str_hex = " ".join(hex(c) for c in ciphertext)
+            st.code(cipher_str_hex, language=None)
 
             # --- Dekripsi ---
             st.markdown("---")
@@ -357,7 +362,7 @@ with tab_test:
         f"Kunci Privat: (d={keys['d']}, n={keys['n']})"
     )
 
-    if st.button("▶️ Jalankan Seluruh Pengujian", type="primary", use_container_width=True):
+    if st.button("▶️ Jalankan Seluruh Pengujian", type="primary", width='stretch'):
         results = []
         all_success = True
 
@@ -399,7 +404,7 @@ with tab_test:
         progress.empty()
 
         # Tabel hasil
-        st.dataframe(results, use_container_width=True, hide_index=True)
+        st.dataframe(results, width='stretch', hide_index=True)
 
         # Ringkasan
         success_count = sum(1 for r in results if "Berhasil" in r["Status"])
@@ -589,7 +594,7 @@ dan implementasi padding scheme yang benar.
         {"Aspek": "Keamanan Kuantum", "RSA": "Rentan", "AES": "Relatif aman", "ECC": "Rentan"},
         {"Aspek": "Use Case Utama", "RSA": "Key exchange, signature", "AES": "Enkripsi data", "ECC": "Mobile, IoT"},
     ]
-    st.dataframe(comparison, use_container_width=True, hide_index=True)
+    st.dataframe(comparison, width='stretch', hide_index=True)
 
 
 # ============================================================
